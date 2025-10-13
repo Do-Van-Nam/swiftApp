@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+//import Alamofire
+
 
 struct ThirdView: View {
     @State private var expr = ""
@@ -31,6 +33,7 @@ struct ThirdView: View {
                 } else {
                     expr = "Error"
                 }
+            UserDefaults.standard.set(expr, forKey: "last_result")
         }
         else
         {
@@ -59,13 +62,38 @@ struct ThirdView: View {
                     }
                 }
             }
+            Button(action:{
+              expr  = UserDefaults.standard.string(forKey: "last_result") ?? ""
+                
+            }){
+                Text("Re")
+                    .frame(width: 60, height: 60)
+                    .background(Color.blue.opacity(0.2))
+                    .cornerRadius(10)
+                    .font(.title)
+                    .foregroundColor(.black)
+            }
         }
-    }
+    } 
 }
-
-
-
-
+struct Post: Codable {
+    let id: Int
+    let title: String
+    let body: String
+}
+//
+//func fetchPostAF(completion: @escaping (Post?) -> Void) {
+//    AF.request("https://jsonplaceholder.typicode.com/posts/1")
+//        .responseDecodable(of: Post.self) { response in
+//            switch response.result {
+//            case .success(let post):
+//                completion(post)
+//            case .failure(let error):
+//                print("Error:", error)
+//                completion(nil)
+//            }
+//        }
+//}
 #Preview {
     ThirdView()
 }

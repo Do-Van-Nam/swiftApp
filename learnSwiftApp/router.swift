@@ -5,6 +5,7 @@ enum Screen: Hashable {
     case home
     case content
     case second
+    case login
 }
 
 // 2. Tạo Router quản lý navigation
@@ -31,7 +32,7 @@ struct AppNavigationView: View {
     
     var body: some View {
         NavigationStack(path: $router.path) {
-            ContentView() // ✅ màn hình khởi tạo
+            LoginView() 
                 .navigationDestination(for: Screen.self) { screen in
                     switch screen {
                     case .home:
@@ -40,6 +41,9 @@ struct AppNavigationView: View {
                         ContentView()
                     case .second:
                         SecondView()
+                    case .login:
+                        LoginView()
+                        
                     }
                 }
         }.environmentObject(router)
